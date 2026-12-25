@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>King Productions Stage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#141311;--bone:#F6F1E8;--gold:#F2A91E;--crim:#B92D18;--deep:#5C130B;--night:#090B12}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--bone);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance}
+h3{font:600 23px/1.15 "Barlow Condensed",sans-serif;margin:0}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{font:600 19px/1 "Barlow Condensed",sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:0;background:var(--gold);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,.btn:hover{background:#ffc04a}button:active{transform:scale(.97)}
+.q{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.q:hover{background:#8883}
+:focus-visible{outline:3px solid #7f95ff;outline-offset:2px}
+label{display:grid;gap:5px;font-weight:500;font-size:15px}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:2px solid currentColor;border-radius:0;background:transparent;font-size:16px}
+select option{color:var(--ink);background:var(--bone)}textarea{min-height:76px;resize:vertical}
+[hidden]{display:none!important}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 16:9 frame: a 1440 x 810 stage scaled to the window; phones get the stacked layout */
+:root{--w:1vw;--h:1vh}#sc{min-height:100%;height:100%}
+@media (min-width:640px) and (min-height:380px){:root{--w:14.4px;--h:8.1px}body{background:#000;overflow:hidden}#sc{position:absolute;left:50%;top:50%;width:1440px;height:810px;min-height:0;transform:translate(-50%,-50%) scale(var(--k,.5));overflow:hidden auto;background:var(--ink)}#sc #hall{height:calc(100% - 62px);min-height:0}#sc #idx{min-height:0;gap:12px;padding-block:24px}#sc #line{min-height:0;overflow:auto;scrollbar-width:thin}#sc #line a{min-height:60px;padding-block:5px}#sc #line h2{font-size:26px}#sc #pre{min-height:0}#sc #proj{grid-template-columns:745px 695px;grid-template-rows:391px 357px;min-height:0}}
+</style></head><body><div id="sc">
+
+<style>
+#gate{position:relative;min-height:100%;display:grid;place-items:center;padding:130px 16px 60px;overflow:hidden;background:var(--night)}
+.cur{position:absolute;inset:0 50% 0 0;background:repeating-linear-gradient(90deg,#3d0a05 0,#7d1a0d 26px,#c23a22 46px,#8d2011 62px,#4a0e07 84px);transform-origin:0 0;transition:transform 1.5s cubic-bezier(.6,0,.2,1)}
+.cur+.cur{inset:0 0 0 50%;transform-origin:100% 0}
+.cur::after{content:"";position:absolute;inset:auto 0 0;height:22px;background:repeating-linear-gradient(90deg,#b67a17 0 5px,#f2a91e 5px 9px)}
+.open .cur{transform:scaleX(.09)}
+.val{position:absolute;inset:0 0 auto;width:100%;height:110px;display:block}
+.tick{position:relative;width:min(860px,100%);display:grid;grid-template-columns:1.25fr 1fr;background:var(--bone);color:var(--ink);box-shadow:0 26px 60px #0009;transition:opacity .35s,transform .35s}
+.open .tick{opacity:0;transform:scale(.96)}
+.tick>div{padding:34px}.tick>form{padding:34px;display:grid;gap:14px;align-content:center;border-left:3px dashed #14131155}
+.tick img{height:74px;display:block;margin-bottom:22px}.tick h1{font-size:clamp(40px,calc(6.4*var(--w)),64px)}.tick p{margin-top:14px;max-width:34ch}
+#gfs{position:absolute;right:28px;bottom:44px;background:#0009}
+#gmsg{font-size:15px;min-height:1.5em;margin:0}#gh{color:inherit;font-size:15px;justify-self:start;padding:10px 0}
+@media not all and (min-width:640px) and (min-height:380px){#gate{padding-top:110px}.tick{grid-template-columns:1fr}.tick>form{border-left:0;border-top:3px dashed #14131155}.tick>div,.tick>form{padding:24px}.tick img{height:56px;margin-bottom:14px}}
+</style>
+<main id="gate" class="view">
+ <div class="cur"></div><div class="cur"></div>
+ <svg class="val" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="vg" x2="0" y2="1"><stop stop-color="#5c130b"/><stop offset="1" stop-color="#b92d18"/></linearGradient></defs><g fill="url(#vg)" stroke="#f2a91e" stroke-width="5"><path d="M-10-10H210V60Q100 135-10 60Z"/><path d="M190-10H410V60Q300 135 190 60Z"/><path d="M390-10H610V60Q500 135 390 60Z"/><path d="M590-10H810V60Q700 135 590 60Z"/><path d="M790-10H1010V60Q900 135 790 60Z"/><path d="M990-10H1210V60Q1100 135 990 60Z"/></g></svg>
+ <div class="tick"><div><img src="kp-crown.svg" alt="King Productions crown"><h1>King Productions Stage</h1><p>You are invited behind the curtain, to see what we are building and choose how you want to be part of it.</p></div>
+ <form id="gform"><button>Open the curtain</button><p id="gmsg" role="status">A short opening film plays first. You can skip it.</p><a id="gh" href="#host-desk">Host sign-in</a></form></div>
+<button class="q fs" id="gfs">Full screen</button></main>
+
+<style>
+#flash{position:fixed;inset:0;z-index:9;overflow:hidden;display:grid;place-items:center;background:var(--night)}
+#flash canvas{position:absolute;inset:0;width:100%;height:100%}
+#fw{position:relative;text-align:center;padding:0 calc(5*var(--w));font:400 clamp(54px,calc(14*var(--w)),230px)/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+#fw>*{animation:hit .5s cubic-bezier(.1,.8,.2,1)}#fw img{width:min(calc(44*var(--w)),calc(48*var(--h)));display:block;margin:auto}#fw small{display:block;font:500 clamp(20px,calc(2.4*var(--w)),34px)/1.3 "Barlow Condensed",sans-serif;text-transform:none;margin-top:18px}
+@keyframes hit{from{transform:scale(1.18);opacity:0}}
+#skip{position:absolute;right:max(16px,calc(3*var(--w)));bottom:max(16px,calc(3*var(--w)));color:var(--bone)}#fb{position:absolute;left:0;bottom:0;height:6px;background:var(--gold)}
+</style>
+<section id="flash" class="view" hidden aria-label="Opening film"><canvas id="fc"></canvas><div id="fw"></div><button id="skip" class="q">Skip intro</button><div id="fb"></div></section>
+
+<style>
+#acc{min-height:100%;background:var(--bone);color:var(--ink);display:grid;grid-template-columns:1fr 1fr}
+#acc form{padding:clamp(28px,calc(6*var(--w)),90px) max(calc(5*var(--w)),16px);display:grid;gap:18px;align-content:center;max-width:680px}
+#acc h1{font-size:clamp(36px,calc(5*var(--w)),60px)}#acc fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#acc legend{font-weight:500;font-size:15px;margin-bottom:6px}
+.pick{position:relative;display:block}.pick input{position:absolute;opacity:0;inset:0;min-height:0}.pick span{display:grid;place-items:center;min-height:52px;border:2px solid var(--ink);font:600 19px "Barlow Condensed",sans-serif}.pick :checked+span{background:var(--ink);color:var(--gold)}.pick :focus-visible+span{outline:3px solid #7f95ff}
+#acc,#desk,#sign,#join,.tick{color-scheme:light}
+#hang{background:var(--crim);display:grid;place-items:center;padding:0 16px 50px;overflow:hidden}
+.lan{width:52px;height:clamp(60px,calc(14*var(--h)),150px);margin:auto;background:linear-gradient(90deg,#d08c12,#f2a91e 30%,#f2a91e 70%,#c98710);position:relative}.lan::after{content:"";position:absolute;left:14px;bottom:-16px;width:24px;height:26px;border:5px solid #d9d5cc;border-radius:8px}
+#badge{width:min(330px,calc(82*var(--w)));background:var(--bone);border-radius:14px;padding:44px 24px 0;text-align:center;box-shadow:0 24px 40px #3008;overflow:hidden;transform-origin:50% -120px;animation:sw 2.6s ease-out}
+@keyframes sw{0%{transform:rotate(9deg)}25%{transform:rotate(-6deg)}50%{transform:rotate(3deg)}75%{transform:rotate(-1.5deg)}}
+#badge img{height:92px}#bn{font:400 36px/1.05 Anton,sans-serif;text-transform:uppercase;margin:18px 0 6px;overflow-wrap:anywhere}#bt{font-size:15px;margin:14px 0 18px}#br{margin:0 -24px;background:var(--ink);color:var(--gold);padding:16px;font:600 25px "Barlow Condensed",sans-serif}
+@media not all and (min-width:640px) and (min-height:380px){#acc{grid-template-columns:1fr}#hang{order:-1;padding-bottom:28px}.lan{height:40px}#badge{padding-top:30px}#badge img{height:52px}#bn{font-size:28px;margin-top:10px}#bt{margin:8px 0 12px}}
+</style>
+<main id="acc" class="view" hidden><form id="aform"><h1>Collect your accreditation</h1><p>Tell us who is in the house. Your badge opens every project page.</p>
+<label for="an">Your name<input id="an" required maxlength="60" autocomplete="name"></label><label for="ac">Company<input id="ac" maxlength="60" autocomplete="organization"></label>
+<fieldset><legend>You are here to</legend><label class="pick"><input type="radio" name="ar" id="r1" value="Finance" checked><span>Finance</span></label><label class="pick"><input type="radio" name="ar" id="r2" value="Produce"><span>Produce</span></label><label class="pick"><input type="radio" name="ar" id="r3" value="Promote"><span>Promote</span></label><label class="pick"><input type="radio" name="ar" id="r4" value="Scale globally"><span>Scale globally</span></label></fieldset>
+<button>Enter the Stage</button></form>
+<div id="hang"><div><div class="lan"></div><div id="badge"><img src="kp-crown.svg" alt=""><div id="bn">Your name</div><div id="bc">Your company</div><div id="bt"></div><div id="br">Finance</div></div></div></div></main>
+
+<style>
+#bar{height:62px;display:flex;align-items:center;gap:16px;padding:0 max(16px,calc(2*var(--w)));background:var(--ink);position:relative;z-index:2}
+#bar img{height:34px;display:block}#bar a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;font:600 21px "Barlow Condensed",sans-serif;min-height:44px}#bar a{margin-right:auto}#bar button{min-height:40px;padding:0 14px;font-size:17px}
+#hall{min-height:calc(100% - 62px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+#idx{padding:clamp(22px,calc(2.6*var(--w)),44px) max(16px,calc(2*var(--w)));display:flex;flex-direction:column;gap:18px}#hall h1{font-size:clamp(38px,calc(5*var(--w)),72px)}#idx>p{max-width:52ch}
+#line{display:flex;flex-direction:column;flex:1}
+#line a{flex:1;min-height:72px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 16px;padding:10px 14px;border-top:2px solid #f6f1e83d;color:var(--bone);text-decoration:none}
+#line a.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}#line h2{font-size:clamp(24px,calc(2.1*var(--w)),32px)}#line p{font-size:16px;line-height:1.3;grid-column:1}#line b{grid-column:2;grid-row:1/3;font:600 18px "Barlow Condensed",sans-serif}#line canvas,#line img{display:none}
+#pre{position:relative;overflow:hidden;color:var(--bone);text-decoration:none;display:flex;align-items:flex-end;min-height:560px}#pre canvas,#pre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#pre::before{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(#0000,#000e 75%);z-index:1}
+#pre>div{position:relative;z-index:2;padding:clamp(20px,calc(3*var(--w)),48px);width:100%}#pre h2{font-size:clamp(40px,calc(4.6*var(--w)),76px)}#pre ul{margin:14px 0 22px;padding:0;list-style:none;font-size:18px}#pre li{padding:5px 0;border-top:1px solid #fff5}
+@media not all and (min-width:640px) and (min-height:380px){#hall{grid-template-columns:1fr}#pre{display:none}#line a,#line a.on{grid-template-columns:96px 1fr;background:none;color:var(--bone);border-color:#f6f1e83d;padding:12px 0}#line canvas,#line img{display:block;width:96px;height:72px;object-fit:cover;grid-row:1/4}#line p{grid-column:2}#line b{grid-column:2;grid-row:3;color:var(--gold)}#line b:empty{display:none}}
+</style>
+<div id="bar" hidden><a href="#contents"><img src="kp-crown.svg" alt=""><span>King Productions Stage</span></a><button id="deskb" class="q" hidden>Host desk</button><button class="q fs">Full screen</button><button id="leave" class="q" hidden>Sign out</button></div>
+<main id="hall" class="view" hidden><div id="idx"><h1>Contents</h1><p id="hi"></p><div id="line"></div></div><a id="pre" href="#contents"></a></main>
+
+<style>
+#proj{min-height:calc(100% - 62px);height:calc(100% - 62px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(300px,1.1fr) minmax(330px,1fr)}
+#ov{grid-row:1/3;padding:clamp(22px,calc(3*var(--w)),52px);display:flex;flex-direction:column;gap:20px;overflow:auto}
+#ov h1{font-size:clamp(40px,calc(5.6*var(--w)),92px)}#ov h1 img{display:block;width:clamp(230px,calc(24*var(--w)),350px);height:auto}#ov .lead{font:500 clamp(22px,calc(1.9*var(--w)),29px)/1.25 "Barlow Condensed",sans-serif;max-width:30ch}#ov .txt{max-width:58ch;white-space:pre-line}
+#route{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0;margin:6px 0 0}#route li{border-top:6px solid;padding-top:8px;font:600 18px/1.1 "Barlow Condensed",sans-serif;opacity:.6}#route li.on{opacity:1}
+#ov nav{margin-top:auto;padding-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+#vid{position:relative;background:#000;overflow:hidden}#vid canvas,#vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#vid video{object-fit:contain}
+#cap{position:absolute;left:24px;right:24px;bottom:70px;font:400 clamp(24px,calc(2.9*var(--w)),46px)/1.1 Anton,sans-serif;text-transform:uppercase;text-shadow:0 2px 14px #000b;pointer-events:none}
+#ctl{position:absolute;inset:auto 0 0;padding:8px 16px;display:flex;gap:14px;align-items:center;background:#000a;font-size:14px}#ctl button{min-height:44px;width:84px;padding:0}#ctl input{accent-color:var(--gold);border:0;padding:0;min-height:44px;flex:1}#ctl span{max-width:22ch;line-height:1.25}
+#join{background:var(--bone);color:var(--ink);overflow:auto;display:flex;flex-direction:column}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;top:0;z-index:1;background:var(--ink)}#tabs button{background:var(--ink);color:var(--bone);min-height:54px;font-size:22px;padding:0 6px}#tabs [aria-selected=true]{background:var(--bone);color:var(--ink)}
+#pan{padding:20px clamp(16px,calc(2*var(--w)),32px) 24px;display:grid;gap:14px}#pan form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}#pan .w{grid-column:1/-1}#pan textarea{min-height:62px}.say{font-weight:500}
+#pan .split{display:grid;grid-template-columns:1fr 1fr;gap:26px}#pan .split form{grid-template-columns:1fr;align-content:start}
+@media not all and (min-width:640px) and (min-height:380px){#proj{display:block;height:auto}#vid{aspect-ratio:16/10}#pan .split{grid-template-columns:1fr}#cap{bottom:66px}}
+@media(max-width:520px){#bar .fs{display:none}#pan form{grid-template-columns:1fr}#bar span{display:none}#route li{font-size:16px}}
+</style>
+<main id="proj" class="view" hidden><section id="ov"></section><section id="vid" aria-label="Project video"></section><section id="join" aria-label="Be part of it"><div id="tabs" role="tablist"></div><div id="pan"></div></section></main>
+
+<style>
+#desk{background:var(--bone);color:var(--ink);min-height:calc(100% - 62px);padding:34px max(16px,calc(4*var(--w))) 70px}#desk h1{font-size:clamp(36px,calc(4.6*var(--w)),56px);margin-bottom:26px}#dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:34px 60px;align-items:start}#dg section{display:grid;gap:14px}#dg h2{font-size:30px}#dg form{display:grid;gap:12px}
+.it{border-top:2px solid var(--ink);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}.it button{min-height:44px;font-size:17px}.it div{flex:1 1 200px}.it small{display:block;font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media not all and (min-width:640px) and (min-height:380px){#dg{grid-template-columns:1fr}}
+#sign{min-height:100%;background:var(--bone);color:var(--ink);display:grid;place-items:center;padding:40px 16px}#sign form{width:min(420px,100%);display:grid;gap:16px}#sign img{height:64px}#sign h1{font-size:clamp(36px,calc(4.6*var(--w)),56px)}#sign a{color:inherit;justify-self:start;padding:10px 0}#smsg{min-height:1.5em}
+</style>
+<main id="sign" class="view" hidden><form id="sform"><img src="kp-crown.svg" alt=""><h1>Host desk</h1><label for="hk">Host key<input id="hk" type="password" required maxlength="80" autocomplete="current-password"></label><button>Sign in</button><p id="smsg" class="say" role="status"></p><a href="#contents">Back to the Stage</a></form></main>
+<main id="desk" class="view" hidden><h1>Host desk</h1><div id="dg"><div><section><h2>Projects</h2><p>Name a place, write its overview and add its video to connect a real project.</p><div id="pj"></div><form id="ef" hidden></form><button id="addp" class="q">Add a project</button></section></div><div><section><h2>Partner responses</h2><div id="rs"></div></section></div></div></main>
+
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MAIL='booking@charlieking.se',STAGE_URL=location.origin+'/';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem('kpstage.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('kpstage.'+k,JSON.stringify(v))}catch{}}};
+
+/* ---------- project places ---------- */
+const KIND={
+live:{expect:["What the audience will experience", "A film of the show", "How to finance it, stage it or bring it to your city"],bg:'#8E1F12',fg:'#F6F1E8',title:'Live format',lead:'A show designed once, then staged in many rooms.',text:'This page is for a concert, a residency or a show format. The overview tells a partner what the audience will experience, who it is for and what makes it worth repeating.\n\nWe design the format. Local partners stage it in their own venue, city or country.',caps:['The lights go down','The room fills','The night begins']},
+place:{expect:["What the place is today and what it can become", "A film of the setting", "How to invest, build or bring visitors"],bg:'#0E4B4C',fg:'#F6F1E8',title:'Destination',lead:'A place people travel to, brought to life.',text:'This page is for a venue, a hotel, a park or a whole district. The overview shows how the ground is used today, what we would add to it and what stays when the season ends.\n\nPartners can bring the land, the building, the equipment or the visitors.',caps:['An open ground','A reason to gather','A place on the map']},
+platform:{expect:["What a guest and a host can do with it", "A walk through the screens", "How to fund it, build on it or license it"],bg:'#2236B8',fg:'#F6F1E8',title:'Digital platform',lead:'The tools that carry a guest from invitation to memory.',text:'This page is for an app or a digital service. The overview explains what a guest does with it, what a host sees and how it connects to the live projects.\n\nPartners can finance the build, integrate their own systems or license it for their market.',caps:['One tap','Every guest known','Every night connected']},
+film:{expect:["The story, the tone and the audience", "The first cut or a sound sample", "Roles for directors, producers and distributors"],bg:'#F6F1E8',fg:'#141311',title:'Film and music',lead:'Stories and sound made to outlive the evening.',text:'This page is for a film, a series, a recording or a broadcast idea. The overview gives the story, the tone and the audience, with the first cut playing alongside.\n\nThis is where a director, a producer or a distributor finds their place in the project.',caps:['Quiet on set','Roll camera','Play it to the world']},
+tour:{expect:["The route and what travels with it", "A film from the road", "Equipment, territories and tour legs to take on"],bg:'#F2A91E',fg:'#141311',title:'Touring production',lead:'Built to be packed, moved and staged again.',text:'This page is for a production that travels. The overview shows the route, what goes in the trucks and what each stop needs to provide.\n\nPartners can take on a leg of the tour, supply the machinery and staging, or bring the show to a new territory.',caps:['Load in','On the road','Next city']},
+good:{expect:["Who it is for and what changes for them", "A film from the community", "How to fund a programme or share your skills"],bg:'#EE7A55',fg:'#141311',title:'Social initiative',lead:'Work that gives something back to where it happens.',text:'This page is for a foundation, a community programme or a training scheme. The overview says who it is for, what changes for them and how the results are reported.\n\nPartners can fund a programme, share skills or open doors in their own region.',caps:['It starts with people','It grows with partners','It stays with the community']}};
+const ROUTE=['Idea','Pilot','Produce','Launch','Scale'];
+const IDS={live:'live-format',place:'destination',platform:'digital-platform',film:'film-and-music',tour:'touring-production',good:'social-initiative'};
+let docs={},host=false,guest=store.get('guest'),ready=false,entered=!!guest,cur=null,tab='Finance';
+const seen=new Set(store.get('seen')||[]);
+const projects=all=>{const base=Object.keys(KIND).map((k,i)=>({id:IDS[k],kind:k,n:i}));const ex=Object.keys(docs).filter(d=>!base.some(b=>b.id===d)).map(d=>({id:d,kind:'live',n:99}));
+ return [...base,...ex].map(p=>{const d=docs[p.id]||{},o={...p,...d,id:p.id};if(!KIND[o.kind])o.kind='live';const k=KIND[o.kind];o.connected=!!d.title;const hx=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'',fl=c=>/^[a-z0-9-]+\.(jpg|mp4)$/.test(c||'')?c:'',mx=c=>c&&'/media/'+c;o.bg=hx(d.bg)||k.bg;o.fg=hx(d.fg)||k.fg;o.film=mx(fl(d.film));o.logo=/^[a-z0-9-]+\.png$/.test(d.logo||'')?'/media/'+d.logo:'';o.poster=mx(fl(d.poster));o.title=d.title||k.title;o.lead=d.lead||(d.title?'':k.lead);o.text=d.text||(d.title?'':k.text);o.expect=d.expect?.length?d.expect:k.expect;return o}).filter(p=>all||!p.hidden).sort((a,b)=>a.n-b.n||(a.id<b.id?-1:1))};
+
+/* ---------- drawn scenes, 1600 x 900 ---------- */
+function scene(cv,kind,t){const c=cv.getContext('2d');c.setTransform(cv.width/1600,0,0,cv.height/900,0,0);
+ const R=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},P=(f,...p)=>{c.fillStyle=f;c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.fill()},O=(f,x,y,r,ry)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,r,ry||r,0,0,7);c.fill()},G=(a,b,y0=0,y1=900)=>{const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g},RR=(f,x,y,w,h,r)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
+ const crowd=(f,y,s,ph,n=24)=>{for(let i=0;i<n;i++){const x=(i+.5)*1600/n+Math.sin(i*7)*14,b=Math.abs(Math.sin(t*2.4+i*1.7+ph))*12;O(f,x,y-b+Math.sin(i*3)*14,s);RR(f,x-s*1.5,y+s*.8-b+Math.sin(i*3)*14,s*3,400,s*1.2);if(i%4==1){c.strokeStyle=f;c.lineWidth=s*.6;c.lineCap='round';c.beginPath();c.moveTo(x+s,y+s*1.6);c.lineTo(x+s*1.9,y-s*2.4-b);c.stroke()}}};
+ const hills=(f,y,a,ph)=>{c.fillStyle=f;c.beginPath();c.moveTo(0,900);for(let x=0;x<=1600;x+=20)c.lineTo(x,y+Math.sin(x/230+ph)*a+Math.sin(x/97+ph*2)*a*.3);c.lineTo(1600,900);c.fill()};
+ const tree=(x,y,s,f,l)=>{R('#2a1a12',x-s*.07,y-s*.6,s*.14,s*.6);O(f,x,y-s*1.05,s*.5,s*.62);O(l,x-s*.14,y-s*1.2,s*.28,s*.36)};
+ if(kind=='live'){R(G('#1c0503','#a52a16'),0,0,1600,900);for(let i=0;i<7;i++){const x=200+i*200,a=Math.sin(t*.8+i)*260;c.globalAlpha=.25;P(i%2?'#ffd27a':'#ff8a5c',[x-10,70],[x+10,70],[x+a+130,720],[x+a-130,720]);c.globalAlpha=1}
+  R('#120302',120,40,1360,18);for(let i=0;i<7;i++){RR('#120302',178+i*200,50,44,46,8);O('#ffe6ae',200+i*200,94,17,9)}
+  R('#2b0a06',160,600,1280,60);R('#5c130b',160,600,1280,10);O('#ffcf7033',800,606,330,36);
+  RR('#0d0302',560,520,130,90,8);O('#33100b',592,565,24);O('#33100b',655,565,24);RR('#0d0302',960,520,130,90,8);O('#33100b',992,565,24);O('#33100b',1055,565,24);
+  O('#150504',800,392,32,38);c.fillStyle='#150504';c.beginPath();c.moveTo(752,446);c.quadraticCurveTo(800,424,848,446);c.lineTo(838,604);c.lineTo(806,604);c.lineTo(800,530);c.lineTo(792,604);c.lineTo(760,604);c.fill();c.strokeStyle='#150504';c.lineWidth=22;c.lineCap='round';c.beginPath();c.moveTo(842,456);c.lineTo(900,380+Math.sin(t*2)*20);c.lineTo(930,310+Math.sin(t*2)*30);c.moveTo(760,456);c.lineTo(728,500);c.lineTo(768,428);c.stroke();
+  crowd('#3a0c06',760,24,1);crowd('#140302',840,34,2,17)}
+ if(kind=='place'){R(G('#0b3a4a','#f0a35c',0,560),0,0,1600,900);O('#ffd58a',1130,430,80);hills('#2c6c6b',450,36,1);hills('#174f4f',500,28,3);R(G('#d98f5a','#0f4a52',540,900),0,540,1600,360);for(let i=0;i<16;i++)R('#ffd58a88',1130-60+Math.sin(t+i)*26-i*5,556+i*20,120+i*10,5);
+  P('#0a3030',[0,720],[700,640],[1600,740],[1600,900],[0,900]);tree(150,730,250,'#0c4038','#16604f');tree(330,710,180,'#0f4a40','#1d705c');tree(1480,760,280,'#0c4038','#16604f');
+  P('#5d1d10',[560,500],[830,390],[1100,500]);P('#8e2e19',[560,500],[830,390],[830,500]);R('#ffce74',600,500,460,160);for(let i=0;i<6;i++)R('#4a160c',596+i*92,498,12,166);R('#38110a',570,656,520,22);
+  c.strokeStyle='#0a2020';c.lineWidth=4;c.beginPath();c.moveTo(330,520);c.quadraticCurveTo(450,600,570,500);c.moveTo(1090,500);c.quadraticCurveTo(1280,620,1450,500);c.stroke();for(let i=1;i<8;i++){const u=i/8,q=(a,b,d)=>(1-u)**2*a+2*u*(1-u)*b+u*u*d,g=.6+.4*Math.sin(t*2+i);c.globalAlpha=g;O('#ffe7a8',q(330,450,570),q(520,600,500)+10,8);O('#ffe7a8',q(1090,1280,1450),q(500,620,500)+10,8);c.globalAlpha=1}
+  for(let i=0;i<9;i++){const x=440+i*88+Math.sin(t*.5+i)*18,y=740+i%3*22;O('#041a1a',x,y-46,12);RR('#041a1a',x-15,y-32,30,72,13)}}
+ if(kind=='platform'){R(G('#1a2a9c','#4b67ff'),0,0,1600,900);for(let i=0;i<5;i++){c.strokeStyle='#ffffff26';c.lineWidth=5;c.beginPath();c.arc(800,450,(t*60+i*190)%950,0,7);c.stroke()}
+  const N=[[220,230],[300,640],[1330,200],[1400,600],[1190,770],[430,420]];N.forEach(([x,y],i)=>{c.strokeStyle='#ffffff77';c.lineWidth=4;c.beginPath();c.moveTo(x,y);c.lineTo(800,450);c.stroke();const u=(t*.3+i*.17)%1;O('#F2A91E',x+(800-x)*u,y+(450-y)*u,12);O('#0f1c70',x+5,y+9,56);O('#F6F1E8',x,y,54);O('#2236B8',x,y-13,16);c.fillStyle='#2236B8';c.beginPath();c.arc(x,y+36,30,Math.PI,0);c.fill()});
+  RR('#0b1452',628,82,370,760,58);RR('#0a0d1c',610,66,370,760,58);RR('#F6F1E8',626,82,338,728,44);RR('#0a0d1c',740,96,110,26,13);RR('#B92D18',652,150,286,250,20);O('#F2A91E',795,262,56);P('#B92D18',[776,232],[776,292],[826,262]);for(let i=0;i<4;i++){const s=(t*.5+i*.25)%1>.5;RR('#dcd5c6',652,424+i*72,286,58,14);RR(s?'#2236B8':'#9a937f',880,440+i*72,46,26,13);O('#fff',s?913:893,453+i*72,10);RR('#8b8576',672,440+i*72,150-i*14,12,6);RR('#b9b2a2',672,460+i*72,100+i*10,9,5)}RR('#141311',652,724,286,58,14);RR('#F2A91E',725,746,140,14,7)}
+ if(kind=='film'){R(G('#2b2622','#120f0d'),0,0,1600,900);RR('#0a0807',690,110,780,480,8);R(G('#f6d58d','#d9542f',130,570),710,130,740,440);O('#fff0c0',1130+Math.sin(t*.3)*50,360,74);c.save();c.beginPath();c.rect(710,130,740,440);c.clip();hills('#8e2d18',470,26,t*.1);hills('#3f120b',530,18,2+t*.2);c.restore();c.globalAlpha=.1+.03*Math.sin(t*9);P('#ffe9b8',[470,480],[710,130],[710,570]);c.globalAlpha=1;
+  c.strokeStyle='#050403';c.lineWidth=20;c.lineCap='round';c.beginPath();c.moveTo(330,600);c.lineTo(190,880);c.moveTo(330,600);c.lineTo(340,880);c.moveTo(330,600);c.lineTo(480,880);c.stroke();RR('#3b3530',190,420,250,170,14);RR('#5a524a',190,420,250,26,10);RR('#1c1815',430,455,64,92,8);O('#7fa3b8',494,500,12,38);[[235,350,76],[385,362,62]].forEach(([x,y,r])=>{O('#4a423b',x,y,r);O('#28221e',x,y,r-10);for(let i=0;i<5;i++)O('#6e645a',x+Math.cos(t*1.5+i*1.257)*r*.52,y+Math.sin(t*1.5+i*1.257)*r*.52,r*.17);O('#F2A91E',x,y,9)});O('#e8412a',214,468,8+2*Math.sin(t*4));
+  crowd('#080605',830,30,0,14);}
+ if(kind=='tour'){R(G('#f6b63a','#ffe3a1',0,600),0,0,1600,900);O('#fff3cf',400,300,110);const sk=(f,y,sp,m)=>{for(let i=-1;i<18;i++){const x=((i*110-t*sp)%1980+1980)%1980-120,h=m*(.5+.5*Math.abs(Math.sin(i*5.3)));R(f,x,y-h,96,h+300);c.fillStyle='#ffe3a188';for(let k=0;k<3;k++)c.fillRect(x+16+k*26,y-h+24,12,18)}};sk('#e39a2a',620,14,260);sk('#b9601e',650,30,170);R('#3a1c0e',0,690,1600,210);R('#58301b',0,690,1600,12);for(let i=0;i<9;i++)R('#ffd98a',((i*220-t*300)%1980+1980)%1980-160,800,120,12);
+  const b=Math.sin(t*9)*3;O('#1d0d06',780,752,480,16);RR('#8E1F12',360,370+b,620,330,10);R('#B92D18',360,370+b,620,40);for(let i=1;i<9;i++)R('#7a180d',360+i*68,410+b,5,290);c.fillStyle='#F2A91E';c.beginPath();c.moveTo(560,610+b);c.lineTo(540,480+b);c.lineTo(608,540+b);c.lineTo(670,450+b);c.lineTo(732,540+b);c.lineTo(800,480+b);c.lineTo(780,610+b);c.fill();RR('#141311',1000,470+b,210,230,22);RR('#33302b',1000,470+b,210,30,16);P('#a7d3dc',[1100,510+b],[1172,510+b],[1196,590+b],[1100,590+b]);R('#141311',340,690,880,24);O('#fff3cf',1204,650+b,13,18);[450,540,900,1130].forEach(x=>{O('#0a0605',x,724,50);O('#b9b2a2',x,724,24);for(let i=0;i<5;i++)O('#4a443b',x+Math.cos(t*8+i*1.257)*14,724+Math.sin(t*8+i*1.257)*14,4)})}
+ if(kind=='good'){R(G('#f2683f','#ffd08a',0,620),0,0,1600,900);const y=430-Math.min(t,24)*5;for(let i=0;i<14;i++){const a=i*Math.PI/7+t*.05;c.globalAlpha=.16;P('#fff0b8',[800,y],[800+Math.cos(a)*1300,y+Math.sin(a)*1300],[800+Math.cos(a+.2)*1300,y+Math.sin(a+.2)*1300]);c.globalAlpha=1}O('#fff0b8',800,y,140);hills('#c4492a',520,40,2);hills('#8a2c1b',610,30,.4);
+  P('#3f120b',[180,560],[330,460],[480,560]);R('#5c1d11',210,558,240,140);R('#ffcf70',250,596,60,50);R('#2a0b06',360,600,56,98);tree(1330,700,340,'#5c2a14','#84401f');tree(1130,690,190,'#6b3318','#954a24');hills('#3a120a',720,16,3);
+  const F=['#F2A91E','#0E4B4C','#F6F1E8','#2236B8','#B92D18','#F2A91E','#0E4B4C'];F.forEach((f,i)=>{const x=500+i*100,k=i%3==1?.72:1,b=Math.abs(Math.sin(t*1.8+i))*8,Y=800-b;c.strokeStyle='#4a2415';c.lineWidth=16*k;c.lineCap='round';c.beginPath();c.moveTo(x-18*k,Y-100*k);c.lineTo(x-50,Y-60*k);c.moveTo(x+18*k,Y-100*k);c.lineTo(x+50,Y-60*k);c.stroke();R('#24100a',x-18*k,Y-34*k,13*k,70*k);R('#24100a',x+5*k,Y-34*k,13*k,70*k);RR(f,x-27*k,Y-118*k,54*k,96*k,18*k);O('#4a2415',x,Y-148*k,25*k)})}
+}
+
+/* ---------- entrance and host sign-in ---------- */
+const api=async(p,b,raw)=>{const r=await fetch('/api/'+p,b===undefined?{}:{method:'POST',headers:{'content-type':raw?'application/octet-stream':'application/json'},body:raw?b:JSON.stringify(b)}),d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(r.status>=500?'That did not work. Try again.':d.error||'That did not work. Try again.'),{status:r.status,d});return d};
+async function load(){const s=await api('state');docs=s.projects;host=!!s.host;resp=s.responses||[];ready=true;$('deskb').hidden=$('leave').hidden=!host}
+const when=d=>new Date(d).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const say=m=>$('gmsg').textContent=m,DOWN='The Stage did not load. Check your connection and try again.';
+$('gform').onsubmit=async e=>{e.preventDefault();const b=$('gform').querySelector('button');b.disabled=true;try{if(!ready)await load();entered=true;begin()}catch{say(DOWN)}b.disabled=false};
+$('sform').onsubmit=async e=>{e.preventDefault();const b=$('sform').querySelector('button'),m=$('smsg');b.disabled=true;m.textContent='Checking your key…';try{await api('enter',{code:$('hk').value});await load();$('hk').value='';m.textContent='';entered=true;route()}catch(x){m.textContent=x.status===429?'Too many tries. Wait a minute and try again.':x.status===403?'That is not the host key. Check it and try again.':'Sign-in did not work. Check your connection and try again.'}b.disabled=false};
+function begin(){$('gate').classList.add('open');setTimeout(flash,still?0:1300)}
+
+/* ---------- opening film, 17 seconds ---------- */
+let fr=0;
+const F=[[0,'<img src="kp-crown.svg" alt="">','#090B12'],[2.6,'<div>The house lights go down</div>','#5C130B'],[5,'<div>One stage</div>','#B92D18'],[7,'<div>Every project</div>','#0E4B4C'],[9,'<div>Finance it</div>','#2236B8'],[10.7,'<div>Produce it</div>','#8E1F12'],[12.4,'<div>Launch it</div>','#0E4B4C'],[14.1,'<div>King Productions Stage<small>Welcome in</small></div>','#090B12']],FL=17;
+function flash(){show('flash');const cv=$('fc'),t0=performance.now();let k=-1;const end=()=>{cancelAnimationFrame(fr);$('gate').classList.remove('open');if(guest){go(target||'contents');target=''}else go('accreditation')};$('skip').onclick=end;$('skip').focus({preventScroll:true});
+ const step=n=>{const t=(n-t0)/1000;if(t>FL)return end();let j=F.length-1;while(F[j][0]>t)j--;if(j!==k){k=j;$('fw').innerHTML=F[j][1]}const w=cv.width=cv.clientWidth,h=cv.height=cv.clientHeight,c=cv.getContext('2d');c.fillStyle=F[j][2];c.fillRect(0,0,w,h);const u=still?0:t;for(let i=0;i<9;i++){const x=w*(i+.5)/9,a=Math.sin(u*.9+i*1.3)*w*.3;const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,i%2?'#ffd27a66':'#fff1d055');g.addColorStop(1,'#ffd27a00');c.fillStyle=g;c.beginPath();c.moveTo(x-5,0);c.lineTo(x+5,0);c.lineTo(x+a+w*.09,h);c.lineTo(x+a-w*.09,h);c.fill()}$('fb').style.width=t/FL*100+'%';fr=requestAnimationFrame(step)};fr=requestAnimationFrame(step)}
+
+/* ---------- accreditation ---------- */
+const badge=()=>{$('bn').textContent=$('an').value||'Your name';$('bc').textContent=$('ac').value||'Your company';$('br').textContent=document.querySelector('[name=ar]:checked').value;$('bt').textContent=host?'Host access':''};
+$('aform').oninput=badge;$('aform').onsubmit=e=>{e.preventDefault();guest={name:$('an').value.trim(),company:$('ac').value.trim(),role:document.querySelector('[name=ar]:checked').value};store.set('guest',guest);tab=['Finance','Produce','Promote'].includes(guest.role)?guest.role:'Finance';go(target||'contents');target=''};
+
+/* ---------- routing ---------- */
+const views=[...document.querySelectorAll('.view')];
+function show(v){views.forEach(x=>x.hidden=x.id!==v);$('bar').hidden=!['hall','proj','desk'].includes(v)}
+let target='';
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function route(){stop();cancelAnimationFrame(fr);const h=location.hash.slice(1);if(h==='host-desk'){if(host){show('desk');desk()}else{show('sign');$('hk').focus()}return}
+ if(!ready||!entered){if(h&&!['accreditation','contents'].includes(h))target=h;show('gate');return}
+ if(h==='accreditation'){show('acc');if(guest){$('an').value=guest.name;$('ac').value=guest.company}badge()}
+ else if(!guest){if(h&&h!=='contents')target=h;go('accreditation')}
+ else{const p=projects().find(p=>p.id===h);if(p){show('proj');page(p)}else{show('hall');hall()}}scrollTo(0,0);$('sc').scrollTop=0}
+addEventListener('hashchange',route);
+$('leave').onclick=async()=>{const b=$('leave');b.disabled=true;try{await api('leave',{});await load();go('contents')}catch{b.textContent='Try again'}b.disabled=false};
+$('deskb').onclick=()=>go('host-desk');
+
+/* ---------- hall ---------- */
+let hr=0;
+function hall(){const L=projects(),n=guest?.name?'Welcome, '+guest.name.split(' ')[0]+'. ':'';$('hi').textContent=n+(L.every(p=>p.connected)?'Preview each project and open the one that interests you most.':L.some(p=>p.connected)?'Preview each page and open the one that interests you most. '+L.filter(p=>p.connected).map(p=>p.title).join(', ').replace(/, ([^,]*)$/,' and $1')+(L.filter(p=>p.connected).length>1?' are':' is')+' ready to explore. The other pages are open places for the projects we connect next.':'Preview each page and open the one that interests you most. These are open places, one for each kind of project we make. The real projects are connected here next.');
+ $('line').innerHTML=L.map(p=>`<a href="#${esc(p.id)}" data-i="${esc(p.id)}">${p.poster?`<img src="${p.poster}" alt="">`:'<canvas width="400" height="300"></canvas>'}<h2>${esc(p.title)}</h2><p>${esc(p.lead)}</p><b>${p.live?'Launched':seen.has(p.id)?'Visited':''}</b></a>`).join('');
+ const as=[...$('line').children];as.forEach((a,i)=>{L[i].poster||scene(a.firstChild,L[i].kind,4);a.onpointerenter=a.onfocus=()=>preview(L[i],as)});L.length&&preview(L.find(p=>p.id===cur?.id)||L[0],as)}
+function preview(p,as){as.forEach(a=>a.classList.toggle('on',a.dataset.i===p.id));cancelAnimationFrame(hr);const v=$('pre');v.href='#'+p.id;v.innerHTML=`${p.poster?`<img src="${p.poster}" alt="">`:'<canvas width="1600" height="900"></canvas>'}<div><h2>${esc(p.title)}</h2><ul aria-label="What to expect">${p.expect.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="btn">Open this page</span></div>`;if(p.poster)return;const cv=v.firstChild;let t=4,l=0;const d=n=>{if(!cv.isConnected||$('hall').hidden)return;t+=l?Math.min(.1,(n-l)/1000):0;l=n;scene(cv,p.kind,t);if(!still)hr=requestAnimationFrame(d)};scene(cv,p.kind,t);hr=requestAnimationFrame(d)}
+
+/* ---------- project page ---------- */
+let raf=0,ft=4,playing=false;const LEN=24;
+function stop(){playing=false;cancelAnimationFrame(raf);const v=document.querySelector('#vid video');v&&v.pause()}
+function page(p){cur=p;seen.add(p.id);store.set('seen',[...seen]);const at=ROUTE.indexOf(p.stage);
+ $('ov').style.cssText=`background:${p.bg};color:${p.fg}`;
+ $('ov').innerHTML=`<h1>${p.logo?`<img src="${p.logo}" alt="${esc(p.title)}">`:esc(p.title)}</h1><p class="lead">${esc(p.lead)}</p><p class="txt">${esc(p.text)}</p><div><h3>${at<0?'The route every project takes':'Where the project is now'}</h3><ol id="route">${ROUTE.map((r,j)=>`<li class="${at<0||j<=at?'on':''}">${r}</li>`).join('')}</ol></div><nav><a class="btn" style="background:${p.fg};color:${p.bg}" href="#contents">Contents</a><button class="q" id="pl1">Copy link to this page</button></nav>`;
+ $('pl1').onclick=()=>{const b=$('pl1');copy((STAGE_URL||location.href.split('#')[0])+'#'+p.id,{set textContent(v){b.textContent=v}})};
+ $('ov').scrollTop=0;film(p);tabs()}
+function film(p){const V=$('vid');if(p.video||p.film){V.innerHTML=`<video controls playsinline preload="metadata" ${p.poster?`poster="${p.poster}"`:''} src="${p.video?'/api/video/'+encodeURIComponent(p.video):p.film}"></video>`;return}
+ V.innerHTML='<canvas width="1600" height="900"></canvas><div id="cap"></div><div id="ctl"><button id="play">Play</button><input id="seek" type="range" min="0" max="24" step="0.1" aria-label="Position in film"><span>Sample film. The project video goes here.</span></div>';
+ const cv=V.querySelector('canvas'),cp=p.connected?[p.title,p.title,p.title]:KIND[p.kind].caps;ft=4;const draw=()=>{scene(cv,p.kind,ft);$('cap').textContent=cp[Math.min(2,Math.floor(ft/8))];$('seek').value=ft};draw();
+ let last=0;const tick=n=>{if(!playing||!cv.isConnected)return;ft+=last?Math.min(.1,(n-last)/1000):0;last=n;if(ft>=LEN){ft=LEN;playing=false;$('play').textContent='Replay'}draw();if(playing)raf=requestAnimationFrame(tick)};
+ $('play').onclick=()=>{playing=!playing;if(ft>=LEN)ft=0;last=0;$('play').textContent=playing?'Pause':'Play';if(playing)raf=requestAnimationFrame(tick)};$('seek').oninput=e=>{ft=+e.target.value;draw()}}
+const JOIN={Finance:{h:'Be part of the financing',l:'How would you take part?',o:['Co-finance the project','Sponsor the project','License it for a territory','Supply equipment or machinery'],n:'Scope, timing or conditions',b:'Register financing interest'},
+Produce:{h:'Be part of the production',l:'What would you bring?',o:['Director','Producer','Artist or performer','Venue or location','Staging and technical crew','Another specialist'],n:'Your experience and availability',b:'Offer to produce'},
+Promote:{h:'Bring it to your audience',l:'Where would you promote it?',o:['Our own channels','Press and media','On site, with equipment','A new country or region'],n:'Your reach and timing',b:'Offer to promote'}};
+function tabs(){const T=Object.keys(JOIN);$('tabs').innerHTML=T.map(t=>`<button role="tab" id="t-${t}" aria-selected="${t===tab}" tabindex="${t===tab?0:-1}">${t}</button>`).join('');T.forEach((t,i)=>{const b=$('t-'+t);b.onclick=()=>{tab=t;tabs();$('t-'+t).focus()};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:2}[e.key];if(d){tab=T[(i+d)%3];tabs();$('t-'+tab).focus()}}});
+ const j=JOIN[tab],p=cur,f=`<form id="jf"><h3 class="w">${j.h}</h3><label for="jo">${j.l}<select id="jo">${j.o.map(o=>`<option>${o}</option>`).join('')}</select></label><label for="je">Your email or phone<input id="je" required maxlength="100"></label><label class="w" for="jn">${j.n}<textarea id="jn" maxlength="800"></textarea></label><button class="w">${j.b}</button><p class="w say" id="jm" role="status"></p></form>`;
+ $('pan').innerHTML=tab!=='Promote'?f:`<div class="split"><form id="lf"><h3>${p.live?'Launched '+esc(when(p.live)):'Launch from this page'}</h3><label for="lt">Announcement<textarea id="lt" maxlength="600" style="min-height:120px">${esc(p.launch||`King Productions presents ${p.title}. ${p.lead}`)}</textarea></label><div class="row"><a class="btn" id="lw" href="#">WhatsApp</a><a class="btn" id="lm" href="#">Email</a><button type="button" class="q" id="lc">Copy</button></div>${host?`<button type="button" class="q" id="lg">${p.live?'Take off launch':'Mark as launched'}</button>`:''}<p class="say" id="lmsg" role="status"></p></form>${f}</div>`;
+ if(p.site&&/^https:\/\//.test(p.site)){const a=document.createElement('a');a.href=p.site;a.target='_blank';a.rel='noopener';a.className='btn q';a.textContent='Visit '+p.site.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,'');if(!$('site')){a.id='site';document.querySelector('#ov nav').append(a)}}
+ $('jf').onsubmit=e=>{e.preventDefault();join(j)};
+ if(tab==='Promote'){const up=()=>{const t=encodeURIComponent($('lt').value);$('lw').href='https://wa.me/?text='+t;$('lm').href=`mailto:?subject=${encodeURIComponent(p.title)}&body=${t}`;for(const x of['lw','lm'])$(x).target='_blank',$(x).rel='noopener'};up();$('lt').oninput=up;$('lc').onclick=()=>copy($('lt').value,$('lmsg'));
+  if(host)$('lg').onclick=async()=>{const live=p.live?null:Date.now();try{await save(p.id,{live,launch:$('lt').value,kind:p.kind});$('lmsg').textContent=live?'Marked as launched. Guests now see it in the contents.':'Launch taken off.'}catch{$('lmsg').textContent='That did not save. Try again.'}}}}
+async function copy(t,m){try{await navigator.clipboard.writeText(t);m.textContent='Copied.'}catch{m.textContent='Copying is blocked here. Select the text and copy it.'}}
+async function join(j){const m=$('jm'),r={project:cur.title,way:tab,choice:$('jo').value,contact:$('je').value.trim(),note:$('jn').value.trim(),name:guest.name,company:guest.company,at:Date.now()};m.textContent='Saving…';
+ try{await api('respond',r);if(host)load().catch(()=>{});m.textContent='Registered. King Productions can see it now.';$('jf').reset()}
+ catch{const t=`Project: ${r.project}\n${r.way}: ${r.choice}\nFrom: ${r.name}${r.company?', '+r.company:''}\nContact: ${r.contact}\n${r.note}`;m.innerHTML=`Not sent yet. Email it to <a href="mailto:${MAIL}?subject=${encodeURIComponent('King Productions Stage: '+r.project)}&body=${encodeURIComponent(t)}" target="_blank" rel="noopener">${MAIL}</a>, or <button type="button" class="q" id="jc" style="min-height:44px">Copy your answer</button>`;$('jc').onclick=()=>copy(t,m)}}
+
+/* ---------- host desk ---------- */
+let resp=[],edit=null;
+async function save(id,d){await api('project',{id,data:d});await load();refresh()}
+function desk(){
+ $('pj').innerHTML=projects(true).map(p=>`<div class="it"><div><b>${esc(p.title)}</b><small>${p.hidden?'Hidden from guests':p.connected?'Connected':'Open place'}${p.video||p.film?', video added':''}</small></div><button class="q" data-ed="${esc(p.id)}">${p.connected?'Edit':'Connect a project'}</button></div>`).join('');
+ $('rs').innerHTML=resp.length?resp.map(r=>`<div class="it"><div><b>${esc(r.name)}${r.company?', '+esc(r.company):''}</b><small>${esc(r.project)}, ${esc(r.way)}: ${esc(r.choice)}<br>${esc(r.contact)}${r.note?'<br>'+esc(r.note):''}<br>${esc(when(r.at))}</small></div></div>`).join(''):'<p>Nothing yet. When a partner registers interest on a project page, it lands here.</p>'}
+$('pj').onclick=e=>{const id=e.target.dataset?.ed;if(id)editor(projects(true).find(p=>p.id===id))};
+$('addp').onclick=()=>editor({id:'project-'+Date.now().toString(36),kind:'live',n:99,connected:false,title:''});
+function editor(p){edit=p;const d=docs[p.id]||{},f=$('ef');f.hidden=false;f.innerHTML=`<h3>${p.connected?'Edit '+esc(p.title):'Connect a project'}</h3><label for="e1">Project name<input id="e1" required maxlength="60" value="${esc(d.title)}"></label><label for="e2">One line<input id="e2" maxlength="120" value="${esc(d.lead)}"></label><label for="e8">What to expect, one point per line<textarea id="e8" maxlength="400">${esc((d.expect||[]).join("\n"))}</textarea></label><label for="e3">Overview<textarea id="e3" maxlength="2000" style="min-height:140px">${esc(d.text)}</textarea></label><div class="two"><label for="e4">Kind of project<select id="e4">${Object.keys(KIND).map(k=>`<option value="${k}" ${k===p.kind?'selected':''}>${KIND[k].title}</option>`).join('')}</select></label><label for="e5">Where it is now<select id="e5"><option value="">Not shown</option>${ROUTE.map(r=>`<option ${r===d.stage?'selected':''}>${r}</option>`).join('')}</select></label></div><label for="e6">Video, up to 32 MB (MP4 or WebM)<input id="e6" type="file" accept="video/mp4,video/webm"></label><label style="display:flex;gap:10px;align-items:center" for="e7"><input id="e7" type="checkbox" style="width:24px;min-height:24px" ${d.hidden?'checked':''}>Hide from guests</label><div class="row"><button>Save project</button><button type="button" class="q" id="ex">Close</button></div><p id="em" class="say" role="status"></p>`;$('ex').onclick=()=>f.hidden=true;f.scrollIntoView({block:'center'});$('e1').focus({preventScroll:true})}
+$('ef').onsubmit=async e=>{e.preventDefault();const m=$('em'),v=$('e6').files[0],id=edit.id;try{const d={title:$('e1').value.trim(),lead:$('e2').value.trim(),text:$('e3').value.trim(),expect:$('e8').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4),kind:$('e4').value,stage:$('e5').value,hidden:$('e7').checked,n:edit.n};if(v){if(v.size>32*1048576){m.textContent='That video is larger than 32 MB. Export a smaller version and add it again.';return}const n=await api('video-new',{});for(let i=0;i*n.chunk<v.size;i++){m.textContent='Uploading the video, '+Math.round(i*n.chunk/v.size*100)+'%';await api('upload/'+n.id+'/'+i,v.slice(i*n.chunk,(i+1)*n.chunk),true)}await api('video-done',{id:n.id,type:v.type,size:v.size});d.video=n.id}await save(id,d);m.textContent='Saved. Guests see it now.'}catch(x){m.textContent=x?.message||'That did not save. Try again.'}};
+
+/* ---------- 16:9 frame ---------- */
+const fit=()=>document.documentElement.style.setProperty('--k',Math.min(innerWidth/1440,innerHeight/810));fit();addEventListener('resize',fit);
+document.querySelectorAll('.fs').forEach(b=>{b.hidden=!document.fullscreenEnabled;b.onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{document.querySelectorAll('.fs').forEach(x=>x.hidden=true)}}});
+document.addEventListener('fullscreenchange',()=>document.querySelectorAll('.fs').forEach(b=>b.textContent=document.fullscreenElement?'Exit full screen':'Full screen'));
+
+/* ---------- start ---------- */
+const refresh=()=>{if(!ready)return;if(!$('hall').hidden)hall();else if(!$('desk').hidden)host?desk():route();else if(!$('proj').hidden){const p=projects().find(p=>p.id===cur.id);if(p&&!playing&&!$('je')?.value&&!$('jn')?.value){const m=$('lmsg')?.textContent;page(p);if(m&&$('lmsg'))$('lmsg').textContent=m}}};
+const again=async()=>{if(!ready||document.hidden)return;try{await load();refresh()}catch{}};
+setInterval(again,60000);document.addEventListener('visibilitychange',again);
+(async()=>{try{await load()}catch{say(DOWN)}route()})();
+}
+</script></body></html>
